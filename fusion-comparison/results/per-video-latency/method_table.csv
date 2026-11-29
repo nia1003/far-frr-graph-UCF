@@ -1,0 +1,18 @@
+dataset,method,FAR,FRR,FAR+FRR,latency_parallel_ms,latency_sequential_ms,note
+Celeb-DF-v2,MILP (optimised on this dataset),0.205882,0.146067,0.35195,2676.15,3138.93,proven optimal
+Celeb-DF-v2,"MILP (FF++ parameters, cross-dataset)",0.629412,0.0280899,0.657502,2676.15,3138.93,weights/threshold learned on FF++
+Celeb-DF-v2,Average Score,0.211765,0.191011,0.402776,2676.15,3138.93,"equal weights, threshold 0.5"
+Celeb-DF-v2,Relative Majority,0.223529,0.207865,0.431395,2676.15,3138.93,2 of 3 detectors say fake
+Celeb-DF-v2,"Cascade (5% grid, per-video search)",0.15,0.185393,0.335393,1370.56,1370.56,"ucf>sbi>xception | ucf:L=0.15,H=0.55; sbi:L=0.30,H=0.70; xception:T=0.55"
+Celeb-DF-v2,(old table latency = mean of 3 detectors),,,,688.244,688.244,
+DFDC,MILP (optimised on this dataset),0.395144,0.196976,0.592121,366.068,759.198,"time limit, gap 7.2%"
+DFDC,"MILP (FF++ parameters, cross-dataset)",0.632482,0.0915767,0.724059,366.068,759.198,weights/threshold learned on FF++
+DFDC,Average Score,0.494768,0.149892,0.64466,366.068,759.198,"equal weights, threshold 0.5"
+DFDC,Relative Majority,0.435747,0.207775,0.643523,366.068,759.198,2 of 3 detectors say fake
+DFDC,"Cascade (5% grid, per-video search)",0.347844,0.234557,0.582401,531.187,531.187,"ucf>sbi>xception | ucf:L=0.25,H=1.00; sbi:L=0.05,H=0.20; xception:T=0.50"
+DFDC,(old table latency = mean of 3 detectors),,,,200.007,200.007,
+FaceForensics++,MILP (optimised on this dataset),0.0339286,0.0142857,0.0482143,364.804,783.062,proven optimal
+FaceForensics++,Average Score,0.0285714,0.0642857,0.0928571,364.804,783.062,"equal weights, threshold 0.5"
+FaceForensics++,Relative Majority,0.0196429,0.0785714,0.0982143,364.804,783.062,2 of 3 detectors say fake
+FaceForensics++,"Cascade (5% grid, per-video search)",0.05,0,0.05,188.937,188.937,"xception>ucf>sbi | xception:L=0.60,H=0.90; ucf:L=0.75,H=0.85; sbi:T=0.30"
+FaceForensics++,(old table latency = mean of 3 detectors),,,,277.765,277.765,
