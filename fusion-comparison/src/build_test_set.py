@@ -18,7 +18,7 @@ import csv
 
 import numpy as np
 
-from common import DATASETS, DETECTORS, RESULTS_DIR, Data, concat, load, write_csv
+from common import DATASETS, DETECTORS, TEST_SET_DIR, Data, concat, load, write_csv
 
 SEED = 0
 
@@ -60,7 +60,7 @@ def main() -> None:
     equal = concat(
         [balanced(d, smallest, rng) for d in sources.values()], "balanced_equal_source"
     )
-    out = RESULTS_DIR / "test-sets"
+    out = TEST_SET_DIR
     save(pooled, out / "balanced_pooled.csv")
     save(equal, out / "balanced_equal_source.csv")
 

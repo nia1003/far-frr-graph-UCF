@@ -11,6 +11,7 @@ real rejected / n_real).  FAR + FRR is the same under both conventions.
 from __future__ import annotations
 
 import csv
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -18,7 +19,32 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 FUSION_DIR = ROOT / "parallel-fusion"
-RESULTS_DIR = Path(__file__).resolve().parents[1] / "results"
+BASE_RESULTS_DIR = Path(__file__).resolve().parents[1] / "results"
+TEST_SET_DIR = BASE_RESULTS_DIR / "test-sets"
+SCORE_INPUT_DIR = ROOT / "exhaustive-search" / "threshold-sweep" / "input-csvs"
+
+# Latency source.
+#   dataset-mean (default): the *_average_inference_time.csv tables at the repo
+#       root, one number per detector and dataset.
+#   per-video: the inference_time_ms measured for every video in the same
+#       score files that parallel-fusion/merge_scores.py merged.
+# Select with the environment variable LATENCY_MODE.  per-video results are
+# written to results/per-video-latency/ so the default results stay intact.
+LATENCY_MODE = os.environ.get("LATENCY_MODE", "dataset-mean")
+if LATENCY_MODE not in ("dataset-mean", "per-video"):
+    raise ValueError(f"LATENCY_MODE must be dataset-mean or per-video, got {LATENCY_MODE!r}")
+RESULTS_DIR = BASE_RESULTS_DIR if LATENCY_MODE == "dataset-mean" else BASE_RESULTS_DIR / "per-video-latency"
+SCORE_FILES = {
+    "Celeb-DF-v2": {"xception": "xception/xception_Celeb-DF-v2_predictions.csv",
+                    "ucf": "ucf/ucf_Celeb-DF-v2_predictions.csv",
+                    "sbi": "sbi/scores_visual_sbi_celebdf_v0.csv"},
+    "DFDC": {"xception": "xception/xception_DFDC_predictions.csv",
+             "ucf": "ucf/ucf_DFDC_predictions.csv",
+             "sbi": "sbi/scores_visual_sbi_dfdc_v0.csv"},
+    "FaceForensics++": {"xception": "xception/xception_FaceForensics++_predictions.csv",
+                        "ucf": "ucf/ucf_FaceForensics++_predictions.csv",
+                        "sbi": "sbi/scores_visual_sbi_v0.csv"},
+}
 
 DETECTORS = ("xception", "ucf", "sbi")
 DATASETS = ("FaceForensics++", "Celeb-DF-v2", "DFDC")
@@ -78,6 +104,60 @@ def latency_vector(dataset: str, table: dict[str, dict[str, float]] | None = Non
     return np.array([table[d][key] for d in DETECTORS], dtype=float)
 
 
+_PER_VIDEO: dict = {}
+
+
+def _score_key(source: str, scores) -> tuple:
+    return (source, *(round(float(v), 9) for v in scores))
+
+
+def per_video_latency() -> dict:
+    """(source dataset, rounded scores) -> per-video latency (ms) per detector.
+
+    Rows are matched the way merge_scores.py merges them, by sample_id and its
+    occurrence number within the file, and the fake_score is checked to be
+    identical.  Score vectors are unique, so they identify a video in the
+    balanced test sets as well.
+    """
+    if _PER_VIDEO:
+        return _PER_VIDEO
+    for dataset, files in SCORE_FILES.items():
+        per_det = {}
+        for det, rel in files.items():
+            seen: dict[str, int] = {}
+            rows = {}
+            with (SCORE_INPUT_DIR / rel).open(encoding="utf-8-sig", newline="") as f:
+                for r in csv.DictReader(f):
+                    k = seen.get(r["sample_id"], 0)
+                    seen[r["sample_id"]] = k + 1
+                    rows[(r["sample_id"], k)] = (float(r["fake_score"]), float(r["inference_time_ms"]))
+            per_det[det] = rows
+        seen = {}
+        with (FUSION_DIR / f"{dataset}_fusion.csv").open(encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                k = seen.get(r["sample_id"], 0)
+                seen[r["sample_id"]] = k + 1
+                scores, lat = [], []
+                for det in DETECTORS:
+                    score, t = per_det[det][(r["sample_id"], k)]
+                    if abs(score - float(r[f"{det}_fake_score"])) > 1e-9:
+                        raise ValueError(f"score mismatch for {dataset} {r['sample_id']} {det}")
+                    scores.append(score)
+                    lat.append(t)
+                key = _score_key(dataset, scores)
+                if key in _PER_VIDEO:
+                    raise ValueError(f"duplicate score vector in {dataset}")
+                _PER_VIDEO[key] = lat
+    return _PER_VIDEO
+
+
+def latency_matrix(source: list[str], scores: np.ndarray) -> np.ndarray:
+    if LATENCY_MODE == "dataset-mean":
+        return np.vstack([latency_vector(s) for s in source])
+    table = per_video_latency()
+    return np.array([table[_score_key(s, row)] for s, row in zip(source, scores)], dtype=float)
+
+
 def concat(parts: list[Data], name: str) -> Data:
     return Data(
         name=name,
@@ -104,7 +184,7 @@ def load(dataset: str, path: Path | None = None) -> Data:
         source=source,
         labels=np.asarray(labels, dtype=np.int8),
         scores=np.asarray(scores, dtype=float),
-        latency_ms=np.vstack([latency_vector(s) for s in source]),
+        latency_ms=latency_matrix(source, np.asarray(scores, dtype=float)),
     )
 
 

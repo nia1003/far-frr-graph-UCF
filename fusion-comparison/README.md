@@ -230,6 +230,45 @@ GP 的 lookup table 只有一組設定，宣稱的 FAR/FRR 是三個資料集合
 - 延遲用的是各資料集的平均推論時間，不是逐影片實測。SBI 在 Celeb-DF 上 2,676 ms，比其他資料集慢很多，建議確認是不是有 cold start 的時間混進去。
 - 平行式的 γ 只在 1% 格點上搜尋，所以 O3 在 DFDC 上限 0.30 時判為不可行；如果用精確 γ，有可能可行。
 
+## 7. Celeb-DF-v2 延遲偏高的檢查（11/26 會議待辦）
+
+結論：**不是程式算錯，是 SBI 在 Celeb-DF-v2 上有少數影片跑得特別久，把平均拉高了。** 另外發現 repo 根目錄的平均延遲表跟融合用的分數檔不是同一批量測。
+
+### SBI 逐影片推論時間（`exhaustive-search/threshold-sweep/input-csvs/sbi/`）
+
+| 資料集 | 平均 | 中位數 | 90 百分位 | 最大值 | 超過 10 秒的影片 |
+|---|---|---|---|---|---|
+| FF++（700 支） | 309 ms | 344 ms | 428 ms | 566 ms | 0 |
+| Celeb-DF-v2（518 支） | **2,676 ms** | **1,132 ms** | 2,640 ms | **125,413 ms** | **24** |
+| DFDC（4,704 支） | 366 ms | 376 ms | 497 ms | 1,954 ms | 0 |
+
+- Celeb-DF-v2 最慢的 5%（26 支）就佔了全部 SBI 時間的 51%。最慢的一支 `id17_id28_0001` 跑了 125 秒，第二慢的 46 秒。
+- 拿掉超過 10 秒的影片，平均變成 1,395 ms；這個值仍是 DFDC 中位數的 3 倍左右，Celeb-DF 的影片本身可能就比較長或解析度比較高，需要確認 SBI 是逐影格處理還是只抽固定張數。
+- 這些極端值不像 cold start：它們分散在整個檔案裡，不是集中在前幾支。
+- 會議上提到「DFDC 套用 MILP 優化後延遲降低」並不正確。MILP 只會改變權重和門檻，不會改變每個偵測器的推論時間；DFDC 的延遲本來就短。
+
+### 平均延遲表跟分數檔不一致
+
+根目錄 `*_average_inference_time.csv` 是由較早的另一批分數檔算出來的（例如 SBI 的 FF++ 只有 280 支、平均 1,035 ms），跟 `parallel-fusion/` 合併用的分數檔（FF++ 700 支、平均 309 ms）不同。UCF、Xception 的數字也有出入（例如 UCF Celeb-DF：表上 167 ms，分數檔平均 311 ms）。
+
+### 改用逐影片實測時間重算
+
+設 `LATENCY_MODE=per-video` 可改用每支影片自己的推論時間（跟分數同一個檔案，逐筆對齊並核對分數），結果在 `results/per-video-latency/`，原本的結果不變。最小化 FAR+FRR 時：
+
+| 測試集 | 串聯延遲（原 → 逐影片） | 平行延遲，同時跑（原 → 逐影片） |
+|---|---|---|
+| FF++ | 153 → 189 | 225 → 323 |
+| Celeb-DF-v2 | 1,234 → 1,371 | 2,676 → 2,676 |
+| DFDC | 432 → 531 | 366 → 366 |
+| balanced_pooled | 476 → 561 | 557 → 534 |
+| balanced_equal_source | 984 → 1,030 | 1,359 → 1,153 |
+
+- FAR、FRR 和最佳組合都沒變，只有延遲變了。
+- 串聯在 FF++、Celeb-DF、equal_source 仍然比較快；DFDC 和 pooled 是平行比較快。延遲的大方向不變，但「串聯在同錯誤率下比較快」的結論在 DFDC 為主的資料上要保守一點寫。
+- Celeb-DF-v2 若把超過 10 秒的 SBI 時間換成中位數：串聯 1,371 → 907 ms，平行（同時跑）2,676 → 1,383 ms。串聯快約一倍的結論不受極端值影響。
+
+建議：論文的延遲改用逐影片實測時間，並在 Celeb-DF-v2 加註 SBI 的極端值，或同時報中位數。
+
 ## 6. 重跑
 
 ```bash
@@ -237,6 +276,7 @@ pip install numpy scipy highspy pandas matplotlib
 cd fusion-comparison/src
 python build_test_set.py
 python run_study.py
+LATENCY_MODE=per-video python run_study.py   # 逐影片延遲版本，輸出到 results/per-video-latency/
 python gp_check.py
 python complexity.py
 python make_table.py

@@ -1,0 +1,261 @@
+test_set,architecture,latency_ms,min_far_plus_frr
+FaceForensics++,cascade,151.001,0.1
+FaceForensics++,cascade,157.955,0.0946429
+FaceForensics++,cascade,160.075,0.0767857
+FaceForensics++,cascade,167.029,0.0678571
+FaceForensics++,cascade,169.208,0.0660714
+FaceForensics++,cascade,170.639,0.0642857
+FaceForensics++,cascade,172.442,0.0625
+FaceForensics++,cascade,174.621,0.0607143
+FaceForensics++,cascade,176.92,0.0589286
+FaceForensics++,cascade,181.225,0.0571429
+FaceForensics++,cascade,182.162,0.0553571
+FaceForensics++,cascade,183.965,0.0535714
+FaceForensics++,cascade,186.264,0.0517857
+FaceForensics++,cascade,188.937,0.05
+FaceForensics++,parallel (parallel run),151.001,0.0928571
+FaceForensics++,parallel (parallel run),310.985,0.0910714
+FaceForensics++,parallel (parallel run),323.358,0.0482143
+FaceForensics++,parallel (sequential run),151.001,0.0928571
+FaceForensics++,parallel (sequential run),323.358,0.0660714
+FaceForensics++,parallel (sequential run),474.359,0.0482143
+Celeb-DF-v2,cascade,151.84,0.481428
+Celeb-DF-v2,cascade,172.946,0.469663
+Celeb-DF-v2,cascade,173.174,0.464838
+Celeb-DF-v2,cascade,201.491,0.463781
+Celeb-DF-v2,cascade,217.492,0.459484
+Celeb-DF-v2,cascade,238.126,0.457898
+Celeb-DF-v2,cascade,243.624,0.453866
+Celeb-DF-v2,cascade,288.935,0.45119
+Celeb-DF-v2,cascade,289.636,0.448249
+Celeb-DF-v2,cascade,331.619,0.439954
+Celeb-DF-v2,cascade,369.73,0.435955
+Celeb-DF-v2,cascade,454.469,0.43536
+Celeb-DF-v2,cascade,462.116,0.430337
+Celeb-DF-v2,cascade,499.827,0.430073
+Celeb-DF-v2,cascade,532.953,0.428982
+Celeb-DF-v2,cascade,577.559,0.427958
+Celeb-DF-v2,cascade,578.897,0.426305
+Celeb-DF-v2,cascade,589.678,0.417746
+Celeb-DF-v2,cascade,617.53,0.410245
+Celeb-DF-v2,cascade,627.066,0.40922
+Celeb-DF-v2,cascade,643.738,0.404627
+Celeb-DF-v2,cascade,690.305,0.403305
+Celeb-DF-v2,cascade,739.144,0.399339
+Celeb-DF-v2,cascade,749.822,0.39425
+Celeb-DF-v2,cascade,754.164,0.393721
+Celeb-DF-v2,cascade,760.253,0.388367
+Celeb-DF-v2,cascade,768.98,0.382485
+Celeb-DF-v2,cascade,959.109,0.381097
+Celeb-DF-v2,cascade,1013.8,0.366391
+Celeb-DF-v2,cascade,1019.9,0.363748
+Celeb-DF-v2,cascade,1021.56,0.36345
+Celeb-DF-v2,cascade,1021.83,0.354924
+Celeb-DF-v2,cascade,1175.07,0.348513
+Celeb-DF-v2,cascade,1181.45,0.343688
+Celeb-DF-v2,cascade,1363.62,0.340218
+Celeb-DF-v2,cascade,1370.56,0.335393
+Celeb-DF-v2,parallel (parallel run),151.84,0.481428
+Celeb-DF-v2,parallel (parallel run),310.939,0.454329
+Celeb-DF-v2,parallel (parallel run),2676.15,0.354891
+Celeb-DF-v2,parallel (sequential run),151.84,0.481428
+Celeb-DF-v2,parallel (sequential run),310.939,0.465565
+Celeb-DF-v2,parallel (sequential run),462.779,0.454329
+Celeb-DF-v2,parallel (sequential run),2827.99,0.377925
+Celeb-DF-v2,parallel (sequential run),2987.09,0.363979
+Celeb-DF-v2,parallel (sequential run),3138.93,0.354891
+DFDC,cascade,125.74,0.662996
+DFDC,cascade,139.431,0.656778
+DFDC,cascade,139.92,0.656153
+DFDC,cascade,140.97,0.654412
+DFDC,cascade,143.419,0.654011
+DFDC,cascade,144.145,0.65294
+DFDC,cascade,144.728,0.651566
+DFDC,cascade,145.955,0.650662
+DFDC,cascade,146.115,0.650337
+DFDC,cascade,147.341,0.649892
+DFDC,cascade,150.29,0.6495
+DFDC,cascade,151.004,0.64605
+DFDC,cascade,153.27,0.645641
+DFDC,cascade,155.127,0.645631
+DFDC,cascade,157.393,0.643957
+DFDC,cascade,159.372,0.643551
+DFDC,cascade,164.695,0.641908
+DFDC,cascade,165.184,0.641849
+DFDC,cascade,165.781,0.640505
+DFDC,cascade,168.213,0.638691
+DFDC,cascade,171.719,0.638421
+DFDC,cascade,172.144,0.637965
+DFDC,cascade,176.926,0.637168
+DFDC,cascade,177.568,0.636374
+DFDC,cascade,178.669,0.634146
+DFDC,cascade,182.972,0.63053
+DFDC,cascade,188.47,0.630155
+DFDC,cascade,189.04,0.629381
+DFDC,cascade,194.539,0.628601
+DFDC,cascade,194.971,0.628431
+DFDC,cascade,197.837,0.625849
+DFDC,cascade,204.854,0.62551
+DFDC,cascade,204.94,0.623003
+DFDC,cascade,212.772,0.620019
+DFDC,cascade,221.003,0.61801
+DFDC,cascade,230.016,0.617026
+DFDC,cascade,242.415,0.616624
+DFDC,cascade,245.001,0.616517
+DFDC,cascade,248.698,0.61577
+DFDC,cascade,260.186,0.612897
+DFDC,cascade,274.077,0.612318
+DFDC,cascade,274.559,0.611632
+DFDC,cascade,289.568,0.610189
+DFDC,cascade,298.906,0.608426
+DFDC,cascade,311.681,0.60727
+DFDC,cascade,320.008,0.607094
+DFDC,cascade,327.761,0.603281
+DFDC,cascade,338.11,0.601731
+DFDC,cascade,350.451,0.600003
+DFDC,cascade,366.255,0.599464
+DFDC,cascade,368.09,0.598979
+DFDC,cascade,369.361,0.598449
+DFDC,cascade,375.02,0.59633
+DFDC,cascade,383.957,0.59624
+DFDC,cascade,384.363,0.595835
+DFDC,cascade,394.417,0.595678
+DFDC,cascade,396.591,0.594284
+DFDC,cascade,410.881,0.593933
+DFDC,cascade,412.384,0.592952
+DFDC,cascade,415.638,0.5927
+DFDC,cascade,424.448,0.591626
+DFDC,cascade,427.479,0.589596
+DFDC,cascade,436.873,0.588495
+DFDC,cascade,440.429,0.587356
+DFDC,cascade,454.697,0.585641
+DFDC,cascade,456.055,0.585102
+DFDC,cascade,468.002,0.584657
+DFDC,cascade,484.394,0.582404
+DFDC,cascade,531.187,0.582402
+DFDC,parallel (parallel run),125.74,0.660324
+DFDC,parallel (parallel run),267.955,0.623991
+DFDC,parallel (parallel run),365.518,0.607924
+DFDC,parallel (parallel run),366.068,0.593984
+DFDC,parallel (sequential run),125.74,0.660324
+DFDC,parallel (sequential run),267.955,0.626969
+DFDC,parallel (sequential run),393.695,0.623991
+DFDC,parallel (sequential run),491.243,0.607924
+DFDC,parallel (sequential run),633.458,0.596479
+DFDC,parallel (sequential run),759.198,0.593984
+balanced_pooled,cascade,128.592,0.633498
+balanced_pooled,cascade,142.091,0.62932
+balanced_pooled,cascade,142.423,0.622104
+balanced_pooled,cascade,146.117,0.620585
+balanced_pooled,cascade,147.546,0.619445
+balanced_pooled,cascade,150.664,0.619066
+balanced_pooled,cascade,152.433,0.618686
+balanced_pooled,cascade,155.922,0.617926
+balanced_pooled,cascade,162.041,0.616407
+balanced_pooled,cascade,166.265,0.608431
+balanced_pooled,cascade,171.798,0.608052
+balanced_pooled,cascade,178.766,0.607672
+balanced_pooled,cascade,179.764,0.603874
+balanced_pooled,cascade,187.295,0.603494
+balanced_pooled,cascade,190.102,0.603114
+balanced_pooled,cascade,190.995,0.602355
+balanced_pooled,cascade,193.773,0.599696
+balanced_pooled,cascade,194.319,0.598937
+balanced_pooled,cascade,199.069,0.598557
+balanced_pooled,cascade,200,0.597797
+balanced_pooled,cascade,207.462,0.596658
+balanced_pooled,cascade,207.818,0.594759
+balanced_pooled,cascade,214.66,0.59172
+balanced_pooled,cascade,224.453,0.589821
+balanced_pooled,cascade,240.71,0.589062
+balanced_pooled,cascade,253.651,0.588682
+balanced_pooled,cascade,263.725,0.587543
+balanced_pooled,cascade,272.922,0.586403
+balanced_pooled,cascade,281.273,0.586024
+balanced_pooled,cascade,287.999,0.585264
+balanced_pooled,cascade,306.536,0.584504
+balanced_pooled,cascade,308.476,0.584125
+balanced_pooled,cascade,308.805,0.583365
+balanced_pooled,cascade,320.22,0.582226
+balanced_pooled,cascade,331.799,0.581466
+balanced_pooled,cascade,339.414,0.581086
+balanced_pooled,cascade,339.899,0.580706
+balanced_pooled,cascade,344.506,0.579947
+balanced_pooled,cascade,348.831,0.579187
+balanced_pooled,cascade,357.64,0.578807
+balanced_pooled,cascade,358.793,0.578048
+balanced_pooled,cascade,366.568,0.577668
+balanced_pooled,cascade,367.599,0.576908
+balanced_pooled,cascade,384.49,0.576529
+balanced_pooled,cascade,389.188,0.575389
+balanced_pooled,cascade,389.31,0.57349
+balanced_pooled,cascade,391.32,0.573111
+balanced_pooled,cascade,393.594,0.570832
+balanced_pooled,cascade,398.391,0.570452
+balanced_pooled,cascade,408.102,0.569692
+balanced_pooled,cascade,410.566,0.569313
+balanced_pooled,cascade,413.482,0.568933
+balanced_pooled,cascade,422.98,0.568553
+balanced_pooled,cascade,428.121,0.567414
+balanced_pooled,cascade,435.752,0.567034
+balanced_pooled,cascade,438.626,0.566654
+balanced_pooled,cascade,440.507,0.566274
+balanced_pooled,cascade,442.154,0.565515
+balanced_pooled,cascade,460.149,0.564755
+balanced_pooled,cascade,480.253,0.562856
+balanced_pooled,cascade,488,0.562476
+balanced_pooled,cascade,496.53,0.560197
+balanced_pooled,cascade,513.259,0.559058
+balanced_pooled,cascade,521.265,0.558299
+balanced_pooled,cascade,530.886,0.557159
+balanced_pooled,cascade,560.615,0.55526
+balanced_pooled,parallel (parallel run),128.592,0.630839
+balanced_pooled,parallel (parallel run),273.485,0.593619
+balanced_pooled,parallel (parallel run),529.482,0.589442
+balanced_pooled,parallel (parallel run),534.362,0.566654
+balanced_pooled,parallel (sequential run),128.592,0.630839
+balanced_pooled,parallel (sequential run),273.485,0.597797
+balanced_pooled,parallel (sequential run),402.077,0.593619
+balanced_pooled,parallel (sequential run),657.964,0.589442
+balanced_pooled,parallel (sequential run),802.857,0.570832
+balanced_pooled,parallel (sequential run),931.449,0.566654
+balanced_equal_source,cascade,141.05,0.42381
+balanced_equal_source,cascade,155.245,0.411905
+balanced_equal_source,cascade,159.768,0.409524
+balanced_equal_source,cascade,159.891,0.407143
+balanced_equal_source,cascade,164.414,0.404762
+balanced_equal_source,cascade,196.032,0.402381
+balanced_equal_source,cascade,197.488,0.4
+balanced_equal_source,cascade,233.724,0.397619
+balanced_equal_source,cascade,265.176,0.395238
+balanced_equal_source,cascade,277.059,0.392857
+balanced_equal_source,cascade,298.82,0.388095
+balanced_equal_source,cascade,334.612,0.385714
+balanced_equal_source,cascade,354.562,0.383333
+balanced_equal_source,cascade,356.373,0.380952
+balanced_equal_source,cascade,357.172,0.378571
+balanced_equal_source,cascade,405.63,0.37381
+balanced_equal_source,cascade,414.724,0.371429
+balanced_equal_source,cascade,461.372,0.369048
+balanced_equal_source,cascade,463.182,0.366667
+balanced_equal_source,cascade,557.31,0.364286
+balanced_equal_source,cascade,569.98,0.361905
+balanced_equal_source,cascade,600.039,0.359524
+balanced_equal_source,cascade,652.748,0.354762
+balanced_equal_source,cascade,655.084,0.352381
+balanced_equal_source,cascade,702.436,0.35
+balanced_equal_source,cascade,705.593,0.345238
+balanced_equal_source,cascade,707.929,0.342857
+balanced_equal_source,cascade,832.508,0.340476
+balanced_equal_source,cascade,836.415,0.338095
+balanced_equal_source,cascade,1030.05,0.335714
+balanced_equal_source,parallel (parallel run),141.05,0.419048
+balanced_equal_source,parallel (parallel run),298.139,0.407143
+balanced_equal_source,parallel (parallel run),1124.51,0.388095
+balanced_equal_source,parallel (parallel run),1153.22,0.354762
+balanced_equal_source,parallel (sequential run),141.05,0.419048
+balanced_equal_source,parallel (sequential run),298.139,0.411905
+balanced_equal_source,parallel (sequential run),439.188,0.407143
+balanced_equal_source,parallel (sequential run),1264.76,0.388095
+balanced_equal_source,parallel (sequential run),1421.85,0.366667
+balanced_equal_source,parallel (sequential run),1562.9,0.354762

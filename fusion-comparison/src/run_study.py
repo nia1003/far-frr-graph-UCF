@@ -23,19 +23,19 @@ from pathlib import Path
 import numpy as np
 
 from cascade import CascadeTable, enumerate_cascade
-from common import DATASETS, DETECTORS, RESULTS_DIR, Data, load, stratified_split, write_csv
+from common import DATASETS, DETECTORS, RESULTS_DIR, ROOT, TEST_SET_DIR, Data, load, stratified_split, write_csv
 from parallel import ParallelGrid, coarse_grid, evaluate_point, refine
 
 FAR_LIMITS = (0.01, 0.05, 0.10, 0.20)
 JOINT_LIMITS = (0.05, 0.10, 0.20, 0.30, 0.40)
 TEST_SETS = DATASETS + ("balanced_pooled", "balanced_equal_source")
-MILP_SUMMARY = RESULTS_DIR.parents[1] / "parallel-fusion/milp/milp-results/milp_summary.csv"
+MILP_SUMMARY = ROOT / "parallel-fusion/milp/milp-results/milp_summary.csv"
 
 
 def load_set(name: str) -> Data:
     if name in DATASETS:
         return load(name)
-    return load(name, RESULTS_DIR / "test-sets" / f"{name}.csv")
+    return load(name, TEST_SET_DIR / f"{name}.csv")
 
 
 # ---------------------------------------------------------------- selection
